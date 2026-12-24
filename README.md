@@ -1,5 +1,7 @@
 # NPM-UNet — clean implementation
 
+[![CI](https://github.com/che-melsm/npm-unet-apple-leaf/actions/workflows/ci.yml/badge.svg)](https://github.com/che-melsm/npm-unet-apple-leaf/actions/workflows/ci.yml)
+
 A compact, shape-safe implementation of the **Non-uniform Pooling Module (NPM)** inside a U-Net for apple-leaf lesion segmentation research. The owner confirms that the NPM design direction is by **Haoyang Chen**. This repository is a new clean implementation prepared on 2026-12-23 from that direction. Bottleneck projections, normalization, residual gating, the local-pyramid bin layout, the U-Net code, and placement defaults are release-specific engineering choices; they are not claimed as the original prototype's exact code. The repository is not a copy of the original team's training project and contains **no dataset, weights, training logs, or benchmark results**.
 
 ## What NPM does
@@ -51,6 +53,8 @@ python examples/smoke.py
 ```
 
 The default width-64 configuration has **32,811,626** parameters with one NPM at `down4`, versus **31,037,958** for the paired baseline (1,773,668 extra, about 5.7%). The `examples/smoke.py` run uses a narrower width for speed and asserts shape, finite logits/loss/gradients, backward propagation, two AdamW steps, and gate activation on random tensors. These checks do not measure segmentation accuracy.
+
+GitHub Actions runs the same unit tests and smoke example on Python 3.11 with CPU-only PyTorch for every push and pull request (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 The standard four-pooling U-Net requires input height and width of at least 16. A training batch size of at least 2 is recommended: with a batch of one, a 1×1 bottleneck feature map is incompatible with BatchNorm. Neither constraint is specific to NPM.
 
